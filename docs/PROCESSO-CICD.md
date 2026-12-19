@@ -16,8 +16,8 @@ Execução real: CD run #1 verde em 57s — https://github.com/scopyon21/loja-vi
 Imagem publicada: https://github.com/scopyon21/loja-virtual-cicd-simulacao/pkgs/container/loja-virtual-cicd-simulacao
 docker pull ghcr.io/scopyon21/loja-virtual-cicd-simulacao:latest
 
-## 4. Aprovação manual (pendente de configuração)
-Produção executou automaticamente porque o environment production ainda não tem revisores. Para virar Continuous Delivery com trava: Settings > Environments > production > Required reviewers. Sem a trava, é Continuous Deployment.
+## 4. Aprovação manual (configurada)
+Aprovação agora configurada: Required reviewers: scopyon21, salva em 19/12/2026 em Settings > Environments > production. Na primeira execução, produção rodou automaticamente porque ainda não havia revisores; com a trava, o job de produção aguarda aprovação manual — Continuous Delivery com trava.
 
 ## 5. Como repetir no seu código
 1. Testes rodando local. 2. ci.yml na .github/workflows. 3. Dockerfile. 4. cd.yml com registry. 5. Environments staging/production com revisor. 6. Segredos só em GitHub Secrets, nunca no código.
