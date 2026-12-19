@@ -1,0 +1,36 @@
+name: CD
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publicar-imagem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Login no GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build e push da imagem
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/scopyon21/loja-virtual-cicd-simulacao:latest
+  staging:
+    needs: publicar-imagem
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - run: echo "Deploy simulado em staging concluído"
+  producao:
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "Deploy simulado em produção após aprovação"
